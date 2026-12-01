@@ -1,1 +1,33 @@
-# week02-db-69
+[L1-W2-054-วรยุทธ_เส้งถั่น.docx](https://github.com/user-attachments/files/35667307/L1-W2-054-._.docx)
+[Product.html](https://github.com/user-attachments/files/35667319/Product.html)
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>เพิ่มสินค้า</title></head>
+<body>
+  <h2>เพิ่มสินค้าใหม่</h2>
+  <input id="name" placeholder="ชื่อสินค้า"><br>
+  <input id="price" type="number" placeholder="ราคา"><br>
+  <button onclick="save()">บันทึกลงฐานข้อมูล</button>
+  <p id="status"></p>
+ 
+  <!-- (1) ดึงไลบรารี supabase-js จาก CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // (2) ใส่ค่าจาก Supabase (Settings > API Keys)
+    const SUPABASE_URL = "https://fupftqpoibbgvcrsaqxd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_ts1zcDAAUXvcuoyc-6ZwAQ_TPy888eQ";
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ 
+    // (3) ฟังก์ชันบันทึกข้อมูลลงตาราง products
+    async function save() {
+      const msg = document.getElementById("status");
+      const { error } = await db.from("products").insert({
+        product_name: document.getElementById("name").value,
+        price: document.getElementById("price").value
+      });
+      msg.textContent = error ? ("ผิดพลาด: " + error.message)
+                              : "บันทึกแล้ว!";
+    }
+  </script>
+</body>
+</html>
